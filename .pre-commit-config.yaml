@@ -1,0 +1,30 @@
+exclude: (quetz/migrations)
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.4.1
+    hooks:
+      # Run the linter.
+      - id: ruff
+      # Run the formatter.
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    # Note: updating to v1.0.0 a bit more work
+    rev: v0.991
+    hooks:
+      - id: mypy
+        files: ^quetz/
+        additional_dependencies:
+          - sqlalchemy-stubs
+          - types-click
+          - types-Jinja2
+          - types-mock
+          - types-orjson
+          - types-pkg-resources
+          - types-redis
+          - types-requests
+          - types-six
+          - types-toml
+          - types-ujson
+          - types-aiofiles
+        args: [--show-error-codes, --implicit-optional]
